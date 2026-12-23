@@ -4,45 +4,51 @@ models:
   - name: stg_orders
     columns:
       - name: order_id
-        tests: [unique, not_null]
+        data_tests: [unique, not_null]
       - name: user_id
-        tests:
+        data_tests:
           - not_null
-          - relationships: {to: ref('stg_users'), field: user_id}
+          - relationships:
+              arguments: {to: ref('stg_users'), field: user_id}
       - name: batch_id
-        tests:
-          - relationships: {to: ref('stg_transaction_batches'), field: batch_id}
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_transaction_batches'), field: batch_id}
   - name: stg_order_items
     columns:
       - name: order_item_id
-        tests: [unique, not_null]
+        data_tests: [unique, not_null]
       - name: order_id
-        tests:
+        data_tests:
           - not_null
-          - relationships: {to: ref('stg_orders'), field: order_id}
+          - relationships:
+              arguments: {to: ref('stg_orders'), field: order_id}
       - name: product_id
-        tests:
-          - relationships: {to: ref('stg_products'), field: product_id}
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_products'), field: product_id}
   - name: stg_payments
     columns:
       - name: payment_id
-        tests: [unique, not_null]
+        data_tests: [unique, not_null]
       - name: order_id
-        tests:
+        data_tests:
           - not_null
-          - relationships: {to: ref('stg_orders'), field: order_id}
+          - relationships:
+              arguments: {to: ref('stg_orders'), field: order_id}
       - name: payment_method
-        tests:
-          - accepted_values: {values: ['card', 'wallet', 'cash']}
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['card', 'wallet', 'cash']}
   - name: stg_transaction_batches
     columns:
       - name: batch_id
-        tests: [unique, not_null]
+        data_tests: [unique, not_null]
   - name: stg_products
     columns:
       - name: product_id
-        tests: [unique, not_null]
+        data_tests: [unique, not_null]
   - name: stg_users
     columns:
       - name: user_id
-        tests: [unique, not_null]
+        data_tests: [unique, not_null]

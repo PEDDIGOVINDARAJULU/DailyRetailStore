@@ -1,0 +1,23 @@
+dailyretail:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'LGQRZIN-GN15125') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'dailyretail_dbt_svc') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: DAILYRETAIL_DBT_SVC_ROLE
+      warehouse: DAILYRETAIL_ANALYTICS_LOAD
+      database: DAILYRETAIL
+      schema: ANALYTICS
+      threads: 4
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'LGQRZIN-GN15125') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'dailyretail_dbt_svc') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: DAILYRETAIL_DBT_SVC_ROLE
+      warehouse: DAILYRETAIL_ANALYTICS_LOAD
+      database: DAILYRETAIL
+      schema: ANALYTICS
+      threads: 4

@@ -5,44 +5,52 @@ models:
     description: One row per user with lifetime order stats.
     columns:
       - name: user_id
-        tests: [unique, not_null]
+        data_tests: [unique, not_null]
   - name: dim_products
     description: Current (latest snapshot) product attributes.
     columns:
       - name: product_id
-        tests: [unique, not_null]
+        data_tests: [unique, not_null]
   - name: fct_orders
     description: One row per order with item and payment rollups.
     columns:
       - name: order_id
-        tests: [unique, not_null]
+        data_tests: [unique, not_null]
       - name: user_id
-        tests:
-          - relationships: {to: ref('dim_customers'), field: user_id}
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_customers'), field: user_id}
       - name: is_items_reconciled
-        tests:
-          - accepted_values: {values: [true], quote: false, config: {severity: warn}}
+        data_tests:
+          - accepted_values:
+              arguments: {values: [true], quote: false}
+              config: {severity: warn}
       - name: is_fully_paid
-        tests:
-          - accepted_values: {values: [true], quote: false, config: {severity: warn}}
+        data_tests:
+          - accepted_values:
+              arguments: {values: [true], quote: false}
+              config: {severity: warn}
   - name: fct_order_items
     description: One row per order line.
     columns:
       - name: order_item_id
-        tests: [unique, not_null]
+        data_tests: [unique, not_null]
       - name: product_id
-        tests:
-          - relationships: {to: ref('dim_products'), field: product_id}
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_products'), field: product_id}
   - name: fct_daily_sales
     description: Daily sales KPIs.
     columns:
       - name: order_date
-        tests: [unique, not_null]
+        data_tests: [unique, not_null]
   - name: batch_reconciliation
     description: Expected vs actual record counts per transaction batch.
     columns:
       - name: batch_id
-        tests: [unique, not_null]
+        data_tests: [unique, not_null]
       - name: is_reconciled
-        tests:
-          - accepted_values: {values: [true], quote: false, config: {severity: warn}}
+        data_tests:
+          - accepted_values:
+              arguments: {values: [true], quote: false}
+              config: {severity: warn}
